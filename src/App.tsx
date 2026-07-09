@@ -2,6 +2,7 @@
 // AccessGraph — Root App
 // ============================================================
 import React, { useCallback, useRef, useState, useEffect } from 'react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { TopBar } from './components/TopBar'
 import { Sidebar } from './components/Sidebar'
 import { GraphCanvas } from './components/GraphCanvas'
@@ -537,6 +538,7 @@ export default function App() {
           onFilesReady={handleFilesFromPicker}
         />
       )}
+      <SpeedInsights />
     </div>
   )
 }
