@@ -1,0 +1,240 @@
+[
+  {
+    "entityType": "user",
+    "entityId": "arn:aws:iam::123456789012:user/admin-bob",
+    "attachedPolicies": [
+      "arn:aws:iam::aws:policy/AdministratorAccess"
+    ],
+    "groupMemberships": [
+      "arn:aws:iam::123456789012:group/Admins"
+    ]
+  },
+  {
+    "entityType": "user",
+    "entityId": "arn:aws:iam::123456789012:user/dev-alice",
+    "attachedPolicies": [],
+    "groupMemberships": [
+      "arn:aws:iam::123456789012:group/Developers"
+    ]
+  },
+  {
+    "entityType": "user",
+    "entityId": "arn:aws:iam::123456789012:user/dev-charlie",
+    "attachedPolicies": [
+      "arn:aws:iam::123456789012:policy/CustomS3WritePolicy"
+    ],
+    "groupMemberships": [
+      "arn:aws:iam::123456789012:group/Developers"
+    ]
+  },
+  {
+    "entityType": "user",
+    "entityId": "arn:aws:iam::123456789012:user/auditor-diana",
+    "attachedPolicies": [
+      "arn:aws:iam::aws:policy/SecurityAudit"
+    ],
+    "groupMemberships": []
+  },
+  {
+    "entityType": "user",
+    "entityId": "arn:aws:iam::123456789012:user/finance-frank",
+    "attachedPolicies": [],
+    "groupMemberships": [
+      "arn:aws:iam::123456789012:group/Finance"
+    ]
+  },
+  {
+    "entityType": "user",
+    "entityId": "arn:aws:iam::123456789012:user/ops-oliver",
+    "attachedPolicies": [],
+    "groupMemberships": [
+      "arn:aws:iam::123456789012:group/Operations"
+    ]
+  },
+  {
+    "entityType": "user",
+    "entityId": "arn:aws:iam::123456789012:user/test-user",
+    "attachedPolicies": [],
+    "groupMemberships": [
+      "arn:aws:iam::123456789012:group/Testing"
+    ]
+  },
+  {
+    "entityType": "group",
+    "entityId": "arn:aws:iam::123456789012:group/Admins",
+    "attachedPolicies": [
+      "arn:aws:iam::aws:policy/AdministratorAccess"
+    ]
+  },
+  {
+    "entityType": "group",
+    "entityId": "arn:aws:iam::123456789012:group/Developers",
+    "attachedPolicies": [
+      "arn:aws:iam::aws:policy/ReadOnlyAccess"
+    ]
+  },
+  {
+    "entityType": "group",
+    "entityId": "arn:aws:iam::123456789012:group/Finance",
+    "attachedPolicies": [],
+    "groupMemberships": []
+  },
+  {
+    "entityType": "group",
+    "entityId": "arn:aws:iam::123456789012:group/Operations",
+    "attachedPolicies": [
+      "arn:aws:iam::aws:policy/ReadOnlyAccess"
+    ]
+  },
+  {
+    "entityType": "group",
+    "entityId": "arn:aws:iam::123456789012:group/Testing",
+    "attachedPolicies": [],
+    "groupMemberships": []
+  },
+  {
+    "entityType": "role",
+    "entityId": "arn:aws:iam::123456789012:role/EC2SSMExecutionRole",
+    "attachedPolicies": [
+      "arn:aws:iam::aws:policy/ReadOnlyAccess"
+    ],
+    "assumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ec2.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    }
+  },
+  {
+    "entityType": "role",
+    "entityId": "arn:aws:iam::123456789012:role/LambdaRDSWriteRole",
+    "attachedPolicies": [
+      "arn:aws:iam::123456789012:policy/CustomS3WritePolicy"
+    ],
+    "assumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "lambda.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    }
+  },
+  {
+    "entityType": "role",
+    "entityId": "arn:aws:iam::123456789012:role/ECSDeploymentRole",
+    "attachedPolicies": [
+      "arn:aws:iam::aws:policy/ReadOnlyAccess"
+    ],
+    "assumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ecs-tasks.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    }
+  },
+  {
+    "entityType": "role",
+    "entityId": "arn:aws:iam::123456789012:role/CrossAccountAuditRole",
+    "attachedPolicies": [
+      "arn:aws:iam::aws:policy/SecurityAudit"
+    ],
+    "assumeRolePolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::999999999999:root"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ]
+    }
+  },
+  {
+    "entityType": "policy",
+    "entityId": "arn:aws:iam::aws:policy/AdministratorAccess",
+    "policyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "*",
+          "Resource": "*"
+        }
+      ]
+    }
+  },
+  {
+    "entityType": "policy",
+    "entityId": "arn:aws:iam::aws:policy/SecurityAudit",
+    "policyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "iam:GenerateCredentialReport",
+            "iam:GenerateServiceLastAccessedDetails",
+            "iam:Get*",
+            "iam:List*",
+            "iam:Simulate*"
+          ],
+          "Resource": "*"
+        }
+      ]
+    }
+  },
+  {
+    "entityType": "policy",
+    "entityId": "arn:aws:iam::aws:policy/ReadOnlyAccess",
+    "policyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "*:Get*",
+            "*:List*",
+            "*:Describe*"
+          ],
+          "Resource": "*"
+        }
+      ]
+    }
+  },
+  {
+    "entityType": "policy",
+    "entityId": "arn:aws:iam::123456789012:policy/CustomS3WritePolicy",
+    "policyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "s3:PutObject",
+            "s3:DeleteObject"
+          ],
+          "Resource": "arn:aws:s3:::prod-data-bucket/*"
+        }
+      ]
+    }
+  }
+]
